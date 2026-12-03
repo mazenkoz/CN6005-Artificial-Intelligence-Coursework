@@ -17,6 +17,7 @@ datasets/links.txt                links to the datasets and models we used
 screenshots/                      screenshots of the outputs of each notebook
 requirements.txt                  Python libraries needed
 README.txt                        this file
+README.md                         the same information, shown on the GitHub front page
 
 
 WHAT EACH TASK DOES
