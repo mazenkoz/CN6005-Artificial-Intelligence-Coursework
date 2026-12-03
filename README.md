@@ -1,33 +1,46 @@
-# Artificial Intelligence Coursework
+# CN6005 Artificial Intelligence – Group Coursework
 
-Three applied AI projects written in Python as group coursework for **CN6005 Artificial Intelligence** at the University of East London (2026/27).
+Code for the three tasks of the CN6005 group coursework at the University of East London (2026/27). Everything is written in Python and was run on Google Colab. Each notebook has its outputs saved, so you can read the results on GitHub without running anything.
 
-| Task | Project | Methods | Key result |
-|---|---|---|---|
-| 1 | Flower image classification (5 classes) | ANN vs CNN (TensorFlow/Keras), data augmentation, Batch Normalisation, Dropout, Global Average Pooling | CNN 75.49% test accuracy vs ANN 44.42%, with ~41x fewer parameters |
-| 2 | Clustering real and fake job adverts | NLTK pre-processing, TF-IDF + LSA, K-Means, Sentence-BERT | TF-IDF beat Sentence-BERT on all cluster quality measures; Sentence-BERT grouped fake adverts more strongly (17.96% vs 4.76% overall) |
-| 3 | Travel Information Agent | Sentence-BERT retrieval over a 26-entry knowledge base + Qwen2.5-1.5B-Instruct, city memory | 11/11 in-scope questions answered with the correct information, 3/3 out-of-scope questions declined |
+| Task | What we did | Main result |
+|---|---|---|
+| 1 – Image classification | ANN, baseline CNN and final CNN on the Flowers "Five Classes" dataset (5 classes, 2,743 images) | Final numbers are added once the last CPU run finishes (see the notebook) |
+| 2 – Text mining and clustering | K-Means on 3,000 job adverts with TF-IDF and with Sentence-BERT embeddings (K = 6) | TF-IDF gave tighter clusters (silhouette 0.131 vs 0.086). Sentence-BERT put more fake adverts in one cluster (13.0% vs 10.8%, with 5.4% overall) |
+| 3 – AI agent | Travel Information Agent for 5 European cities: Sentence-BERT search over 26 entries + Qwen2.5-1.5B-Instruct | 11/11 in-scope questions answered with the right information, 3/3 off-topic questions declined |
 
-## Repository structure
+## Files
+
 ```
-├── Task1_ImageClassification.py   ANN vs CNN on the Flowers "Five Classes" dataset
-├── Task2_TextMining.py            TF-IDF, K-Means and Sentence-BERT clustering of job adverts
-├── Task3_AIAgent.py               Travel Information Agent (retrieval + LLM)
-├── datasets/links.txt             Dataset sources
-├── requirements.txt               Python libraries
-└── README.txt                     How to run the code
+Task1_ImageClassification.ipynb   Task 1 notebook with outputs
+Task2_TextMining.ipynb            Task 2 notebook with outputs
+Task3_AIAgent.ipynb               Task 3 notebook with outputs
+scripts/                          the same code as plain .py files
+requirements.txt                  Python libraries
+datasets/links.txt                links to the datasets and models
 ```
 
 ## How to run
+
+The easiest way is to open a notebook on GitHub, click **Open in Colab**, then choose Runtime → Run all. A GPU runtime makes Tasks 1 and 3 much faster.
+
+To run the scripts on your own computer:
+
 ```bash
 pip install -r requirements.txt
-python Task1_ImageClassification.py
-python Task2_TextMining.py
-python Task3_AIAgent.py            # add --chat to talk to the agent live
+python scripts/task1_image_classification.py
+python scripts/task2_text_mining.py
+python scripts/task3_ai_agent.py          # add --chat to talk to the agent
 ```
-Datasets are downloaded automatically with kagglehub (a free Kaggle account/API token is needed), and the Task 3 models are downloaded from Hugging Face. Figures are saved to a `screenshots/` folder. A GPU is recommended for Tasks 1 and 3.
+
+The Kaggle datasets are downloaded with KaggleHub, so you need a free Kaggle account. The Task 3 models are downloaded from Hugging Face the first time (about 3 GB). Random seeds are fixed at 42.
+
+## Notes on the final runs
+
+- No free Colab GPU was available for the final runs, so Tasks 1 and 3 were run on the CPU. This only changed the run times. In an earlier GPU run the Task 3 agent answered in 0.76 s on average, against about 30 s on the CPU.
+- In Task 2, TF-IDF and Sentence-BERT are both scored after reducing them to 50 dimensions, so the comparison is fair.
 
 ## Datasets
-- [Flowers "Five Classes" (Kaggle, lara311)](https://www.kaggle.com/datasets/lara311/flowers-five-classes)
-- [Real / Fake Job Posting Prediction (Kaggle, Shivam Bansal)](https://www.kaggle.com/datasets/shivamb/real-or-fake-fake-jobposting-prediction)
-- Task 3 knowledge base: 26 travel entries written by the group (inside `Task3_AIAgent.py`)
+
+- Flowers "Five Classes" (Kaggle, lara311): https://www.kaggle.com/datasets/lara311/flowers-five-classes
+- Real / Fake Job Posting Prediction (Kaggle, Shivam Bansal): https://www.kaggle.com/datasets/shivamb/real-or-fake-fake-jobposting-prediction
+- Task 3 knowledge base: 26 travel entries written by the group, inside `Task3_AIAgent.ipynb`
